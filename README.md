@@ -54,11 +54,24 @@ cp .env.example .env
 
 Modifier `.env` avec vos valeurs:
 
+**Option 1: Utiliser Anthropic directement (par défaut)**
 ```env
+AI_PROVIDER=anthropic
 ANTHROPIC_API_KEY=votre_clé_api_anthropic
 PORT=3001
 NODE_ENV=development
 ```
+
+**Option 2: Utiliser OpenRouter (accès multi-modèles)**
+```env
+AI_PROVIDER=openrouter
+OPENROUTER_API_KEY=votre_clé_openrouter
+AI_MODEL=anthropic/claude-3.5-sonnet
+PORT=3001
+NODE_ENV=development
+```
+
+Voir la section "Providers AI" ci-dessous pour plus de détails.
 
 ### 3. Frontend Setup
 
@@ -168,6 +181,61 @@ npm start
 ```
 
 L'application s'ouvre sur http://localhost:3000
+
+## Providers AI
+
+L'application supporte deux providers AI pour générer les interprétations:
+
+### Option 1: Anthropic (Direct)
+
+**Avantages:**
+- Accès direct à l'API Claude
+- Performance optimale
+- Derniers modèles Claude disponibles
+
+**Configuration:**
+```env
+AI_PROVIDER=anthropic
+ANTHROPIC_API_KEY=sk-ant-votre-clé
+AI_MODEL=claude-sonnet-4-20250514  # Optionnel
+```
+
+Obtenir une clé: https://console.anthropic.com/
+
+### Option 2: OpenRouter (Multi-Modèles)
+
+**Avantages:**
+- Accès à plusieurs modèles (Claude, GPT-4V, Gemini, etc.)
+- Un seul compte pour plusieurs providers
+- Tarification compétitive selon le modèle
+- Facilité de test et comparaison
+
+**Configuration:**
+```env
+AI_PROVIDER=openrouter
+OPENROUTER_API_KEY=sk-or-votre-clé
+AI_MODEL=anthropic/claude-3.5-sonnet  # Ou autre modèle
+```
+
+**Modèles supportés avec vision:**
+- `anthropic/claude-3.5-sonnet` - Recommandé (qualité/coût optimal)
+- `openai/gpt-4-turbo` - Alternative OpenAI
+- `google/gemini-pro-vision` - Option économique
+- Et beaucoup d'autres sur https://openrouter.ai/models
+
+Obtenir une clé: https://openrouter.ai/
+
+### Changement de Provider
+
+Pour changer de provider, il suffit de modifier `AI_PROVIDER` dans `.env` et redémarrer le backend:
+
+```bash
+# Passer à OpenRouter
+AI_PROVIDER=openrouter
+
+# Revenir à Anthropic
+AI_PROVIDER=anthropic
+```
 
 ## Types de Tirages
 

@@ -1,4 +1,4 @@
-import claudeService from '../services/claudeService.js';
+import aiService from '../services/aiService.js';
 import tarotService from '../services/tarotService.js';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -32,8 +32,8 @@ export const createReading = async (req, res) => {
       imageBase64: tarotService.loadCardImage(card, imagesPath)
     }));
 
-    // Générer l'interprétation avec Claude
-    const interpretation = await claudeService.interpretReading(
+    // Générer l'interprétation avec AI provider
+    const interpretation = await aiService.interpretReading(
       cardsWithImages,
       question,
       spreadType
@@ -79,7 +79,7 @@ export const getCardDescription = async (req, res) => {
     const imageBase64 = tarotService.loadCardImage(card, imagesPath);
 
     const mediaType = card.fileName.endsWith('.png') ? 'image/png' : 'image/jpeg';
-    const description = await claudeService.getCardDescription(
+    const description = await aiService.getCardDescription(
       imageBase64,
       card.name,
       mediaType

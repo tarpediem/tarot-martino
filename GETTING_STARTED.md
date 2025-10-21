@@ -36,11 +36,25 @@ cp .env.example .env
 ```
 
 Edit `backend/.env`:
+
+**Option A: Use Anthropic directly (default)**
 ```env
+AI_PROVIDER=anthropic
 ANTHROPIC_API_KEY=sk-ant-your-key-here
 PORT=3001
 NODE_ENV=development
 ```
+
+**Option B: Use OpenRouter (multi-model access)**
+```env
+AI_PROVIDER=openrouter
+OPENROUTER_API_KEY=sk-or-your-key-here
+AI_MODEL=anthropic/claude-3.5-sonnet
+PORT=3001
+NODE_ENV=development
+```
+
+Choose one option based on your needs. See README.md "Providers AI" section for details.
 
 **Frontend:**
 ```bash
